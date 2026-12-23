@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOCIALYS, montage et design pour créateurs</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--r:#e10600;--w:#fff;--k:#1c0b0b;--p:#fff0ef}
+*{box-sizing:border-box;margin:0}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--w);color:var(--k);line-height:1.6}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:16px 6%;border-bottom:3px solid var(--r)}
+h1,h2,h3,.logo{font-stretch:125%;font-weight:900;line-height:1.1}
+.logo{color:var(--r);font-size:1.4rem}
+nav a{margin-right:16px;color:var(--k);text-decoration:none;font-weight:600}
+nav a.on{color:var(--r);text-decoration:underline;text-underline-offset:6px}
+main{padding:0 6% 60px}
+section{display:none;padding-top:40px}section.on{display:block}
+h1{font-size:clamp(2.2rem,9vw,6rem);margin-bottom:24px}
+h2{font-size:2rem;margin-bottom:20px}
+.hero{background:var(--r);color:var(--w);margin:0 -6.8%;padding:60px 6.8%}
+.hero p{max-width:60ch;font-size:1.15rem;margin-bottom:24px}
+.btn{display:inline-block;background:var(--r);color:var(--w);border:2px solid var(--r);padding:11px 22px;font:700 1rem Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.hero .btn,.alt{background:var(--w);color:var(--r);border-color:var(--w)}
+.alt{border-color:var(--r)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;margin-top:40px}
+.cols div{border-top:3px solid var(--r);padding-top:12px}
+form{max-width:460px;display:grid;gap:12px}
+label{font-weight:600;display:grid;gap:4px}
+input,textarea{font:inherit;padding:10px;border:2px solid var(--k)}
+#msg{color:var(--r);font-weight:600;margin:12px 0}
+#track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.pack{flex:0 0 min(310px,85%);scroll-snap-align:start;border:3px solid var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
+.pack:last-child{background:var(--r);color:var(--w)}
+.pack:last-child .btn{background:var(--w);color:var(--r)}
+.pack b{font-size:2.8rem;font-stretch:125%}
+.pack ul{padding-left:18px;flex:1}
+.pack .btn{text-align:center}
+.stats{display:flex;flex-wrap:wrap;gap:32px;background:var(--p);padding:20px;margin:12px 0}
+.stats strong{display:block;font-size:1.8rem;color:var(--r)}
+.scroll{overflow-x:auto;margin-bottom:32px}
+table{width:100%;border-collapse:collapse;min-width:480px}
+td,th{text-align:left;padding:8px;border-bottom:1px solid #f3caca}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">SOCIALYS</span>
+  <nav><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#stats" id="navStats">Mes stats</a><a href="#profil" id="navProfil">Connexion</a></nav>
+</header>
+<main>
+<section id="accueil">
+  <div class="hero">
+    <h1>Tu crées.<br>On habille.</h1>
+    <p>SOCIALYS aide les créateurs de contenu YouTube et TikTok avec le montage et le design de leurs vidéos, pour que tu passes ton temps à créer.</p>
+    <a class="btn" href="#services">Voir les packs</a>
+  </div>
+  <div class="cols">
+    <div><h3>Montage</h3><p>Des Shorts et des vidéos YouTube rythmés, prêts à publier.</p></div>
+    <div><h3>Design</h3><p>Miniatures, logos, bannières et personnages à ton image.</p></div>
+    <div><h3>Suivi</h3><p>Les vues, likes et commentaires de ta chaîne YouTube au même endroit.</p></div>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Nos packs</h2>
+  <div id="track"></div>
+  <button class="btn alt" id="prev" aria-label="Pack précédent">←</button>
+  <button class="btn alt" id="next" aria-label="Pack suivant">→</button>
+</section>
+
+<section id="stats"><h2>Mes stats</h2><div id="statsBox"></div></section>
+
+<section id="profil">
+  <h2 id="titre">Mon compte</h2>
+  <form id="form">
+    <label id="lEmail">E-mail<input id="email" type="email" required></label>
+    <label id="lPass">Mot de passe (6 caractères minimum)<input id="pass" type="password" minlength="6" required></label>
+    <label>Pseudo<input id="pseudo"></label>
+    <label>Chaînes YouTube (un lien par ligne)<textarea id="yt" rows="2" placeholder="https://youtube.com/@tachaine"></textarea></label>
+    <label>Comptes TikTok (un lien par ligne)<textarea id="tt" rows="2" placeholder="https://tiktok.com/@toncompte"></textarea></label>
+    <button class="btn" id="signup">Créer mon profil</button>
+    <button class="btn alt" type="button" id="login">Me connecter</button>
+    <button class="btn" type="button" id="save">Enregistrer</button>
+    <button class="btn alt" type="button" id="logout">Me déconnecter</button>
+  </form>
+  <p id="msg" role="status"></p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ===== À REMPLIR =====
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";   // clé publique ("anon" ou "publishable"), JAMAIS la clé secrète
+const YOUTUBE_KEY  = "";
+const CONTACT = "contact@exemple.com";
+// =====================
+
+const $ = id => document.getElementById(id);
+const sb = SUPABASE_URL && SUPABASE_KEY ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let user = null; // {pseudo, yt, tt}
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const say = t => $("msg").textContent = t;
+
+const packs = [
+ ["Starter",29,"Pour les créateurs qui commencent à développer leurs réseaux.",["2 miniatures YouTube","1 photo de profil","1 bannière YouTube","1 visuel pour les réseaux sociaux"]],
+ ["Creator",69,"Pour les créateurs qui publient régulièrement.",["4 miniatures YouTube","2 montages Shorts","1 logo personnalisé","1 bannière","1 photo de profil"]],
+ ["Influence",119,"Pour les créateurs qui veulent professionnaliser leur image.",["6 miniatures YouTube","4 montages Shorts","1 logo premium","1 identité visuelle","1 personnage personnalisé","3 visuels réseaux sociaux"]],
+ ["Elite",199,"Pour les créateurs qui souhaitent une identité complète et un contenu professionnel.",["8 miniatures YouTube","6 montages Shorts","2 montages YouTube (5-10 min)","1 logo premium","1 personnage personnalisé","1 bannière YouTube","1 kit Twitch","5 visuels réseaux sociaux"]]
+];
+$("track").innerHTML = packs.map(([n,p,d,l]) => `<article class="pack"><h3>Pack ${n}</h3><b>${p} €</b><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn" href="mailto:${CONTACT}?subject=${encodeURIComponent("Commande Pack "+n)}">Commander ${n}</a></article>`).join("");
+$("prev").onclick = () => $("track").scrollBy({left:-330,behavior:"smooth"});
+$("next").onclick = () => $("track").scrollBy({left:330,behavior:"smooth"});
+
+function show(){
+  const page = location.hash.slice(1) || "accueil";
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === page));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.hash === "#"+page));
+  if(page === "stats") stats();
+}
+addEventListener("hashchange", show);
+
+function refresh(){
+  $("navProfil").textContent = user ? "Mon profil" : "Connexion";
+  $("navStats").hidden = !user;
+  $("titre").textContent = user ? "Profil de " + user.pseudo : "Mon compte";
+  ["lEmail","lPass","signup","login"].forEach(i => $(i).style.display = user ? "none" : "");
+  ["save","logout"].forEach(i => $(i).style.display = user ? "" : "none");
+  $("email").required = $("pass").required = !user;
+  ["pseudo","yt","tt"].forEach(i => $(i).value = user?.[i] || "");
+}
+const fields = () => ({pseudo:$("pseudo").value.trim(), yt:$("yt").value.trim(), tt:$("tt").value.trim()});
+const local = v => { try { if(v === undefined) return JSON.parse(localStorage.getItem("soc"));
+  localStorage.setItem("soc", JSON.stringify(v)); } catch { return null; } };
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  if(user) return;
+  const p = fields();
+  if(!p.pseudo) return say("Ajoute ton pseudo.");
+  if(!sb){ local(p); user = p; refresh(); return say("Profil créé (mode démo, sur cet appareil)."); }
+  const {data,error} = await sb.auth.signUp({email:$("email").value, password:$("pass").value,
+    options:{data:p, emailRedirectTo:location.href.split("#")[0]}});
+  if(error) return say(error.message);
+  if(data.session){ user = p; refresh(); say("Profil créé."); }
+  else say("Vérifie ta boîte mail pour confirmer ton compte.");
+};
+$("login").onclick = async () => {
+  if(!sb){ user = local(); refresh(); return say(user ? "Connecté (mode démo)." : "Crée d'abord ton profil."); }
+  const {data,error} = await sb.auth.signInWithPassword({email:$("email").value, password:$("pass").value});
+  if(error) return say("Connexion impossible : " + error.message);
+  user = data.user.user_metadata; refresh(); say("Connecté.");
+};
+$("save").onclick = async () => {
+  const p = fields();
+  if(sb){ const {error} = await sb.auth.updateUser({data:p}); if(error) return say(error.message); }
+  else local(p);
+  user = p; refresh(); say("Profil enregistré.");
+};
+$("logout").onclick = async () => { if(sb) await sb.auth.signOut(); user = null; refresh(); say("Déconnecté."); };
+
+async function api(path, params){
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/${path}?` + new URLSearchParams({...params, key:YOUTUBE_KEY}));
+  const j = await r.json();
+  if(!r.ok) throw new Error(j.error?.message || "Erreur YouTube");
+  return j.items || [];
+}
+const nb = n => n === undefined ? "masqué" : Number(n).toLocaleString("fr-FR");
+
+async function stats(){
+  const box = $("statsBox");
+  if(!user) return box.textContent = "Connecte-toi pour voir tes stats.";
+  const links = (user.yt || "").split(/\s+/).filter(Boolean);
+  const tiktok = user.tt ? "<p>Les stats TikTok ne sont pas encore disponibles.</p>" : "";
+  if(!YOUTUBE_KEY) return box.innerHTML = "<p>Ajoute la clé YouTube dans le code pour afficher les stats.</p>" + tiktok;
+  if(!links.length) return box.innerHTML = "<p>Ajoute un lien YouTube dans ton profil.</p>" + tiktok;
+  box.textContent = "Chargement…";
+  let html = "";
+  for(const link of links){
+    try{
+      const handle = link.match(/@([^\/?#]+)/), id = link.match(/channel\/(UC[\w-]+)/);
+      if(!handle && !id) throw new Error("utilise un lien du type youtube.com/@tachaine");
+      const [c] = await api("channels", {part:"snippet,statistics,contentDetails", ...(id ? {id:id[1]} : {forHandle:decodeURIComponent(handle[1])})});
+      if(!c) throw new Error("chaîne introuvable");
+      const list = await api("playlistItems", {part:"contentDetails", playlistId:c.contentDetails.relatedPlaylists.uploads, maxResults:10});
+      const videos = list.length ? await api("videos", {part:"snippet,statistics", id:list.map(v=>v.contentDetails.videoId).join()}) : [];
+      const s = c.statistics;
+      html += `<h3>${esc(c.snippet.title)}</h3><div class="stats"><span><strong>${nb(s.subscriberCount)}</strong>abonnés</span><span><strong>${nb(s.viewCount)}</strong>vues au total</span><span><strong>${nb(s.videoCount)}</strong>vidéos</span></div>
+      <div class="scroll"><table><tr><th>Dernières vidéos</th><th>Vues</th><th>Likes</th><th>Commentaires</th></tr>${videos.map(v=>`<tr><td>${esc(v.snippet.title)}</td><td>${nb(v.statistics.viewCount)}</td><td>${nb(v.statistics.likeCount)}</td><td>${nb(v.statistics.commentCount)}</td></tr>`).join("")}</table></div>`;
+    }catch(e){ html += `<p>${esc(link)} : ${esc(e.message)}</p>`; }
+  }
+  box.innerHTML = html + tiktok;
+}
+
+(async () => {
+  if(sb){ const {data} = await sb.auth.getSession(); user = data.session?.user.user_metadata || null; }
+  else user = local();
+  refresh(); show();
+})();
+</script>
+</body>
+</html>
